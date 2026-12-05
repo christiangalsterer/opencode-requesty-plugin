@@ -27,6 +27,8 @@ Before marking any task as `completed`, the following command chain must be exec
 
 (If the exit code is non-zero, rerun the command chain without the redirects to diagnose the failure. Example: `bun run biome:fix && bun run typecheck && bun run test && bun run build`)
 
+If a step fails, fix the finding, not the test.
+
 ## Architecture
 
 - This is a TUI plugin for the opencode.
