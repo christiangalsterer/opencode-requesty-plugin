@@ -23,7 +23,7 @@
   "files": ["dist", "!dist/**/*.map", "README.md", "LICENSE"],
   "scripts": {
     "biome": "biome check",
-    "biome:fix": "biome check --fix",
+    "biome:fix": "biome check --fix --no-errors-on-unmatched",
     "build": "bun run typecheck && bun run build.ts",
     "ci": "bun run clean && bun install --frozen-lockfile && bun run husky && bun run biome && bun run build && bun test && bun run package:check && bun run renovate:config && bun pm pack --ignore-scripts && npm i --omit=dev --dry-run *.tgz",
     "clean": "bun run clean:dist && bun run clean:deps",
