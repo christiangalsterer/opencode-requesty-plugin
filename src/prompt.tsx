@@ -81,7 +81,7 @@ export function RequestyPromptWidget(props: PromptProps): JSX.Element {
         metrics.push(`30d ${formatUsd(data.avg30d)}`)
       }
       if (metrics.length > 0) {
-        parts.push({ text: `${metrics.join(' · ')} `, color: props.theme.textMuted })
+        parts.push({ text: `${metrics.join(' · ')} · `, color: props.theme.textMuted })
       }
     }
     if (data) {

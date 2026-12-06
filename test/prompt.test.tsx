@@ -85,6 +85,20 @@ describe('RequestyPromptWidget', () => {
     assert.ok(!onlyToday.includes('30d $0.30'))
   })
 
+  test('separates enabled metrics from monthly spend with a middle dot', async () => {
+    const store = makeStore(makeData(), { activeSessionID: 'ses_test' })
+    const withToday = await renderPrompt(store, { dailyAvg: false, avg7d: false, avg30d: false })
+    assert.ok(withToday.includes('T $1.00 · $2.50/$10.00'))
+
+    const withSessionOnly = await renderPrompt(store, {
+      todaySpend: false,
+      dailyAvg: false,
+      avg7d: false,
+      avg30d: false
+    })
+    assert.ok(withSessionOnly.includes('S $0.90 · $2.50/$10.00'))
+  })
+
   test('appends the token breakdown to metrics only when showTokens is enabled', async () => {
     const store = makeStore(makeData(), { activeSessionID: 'ses_test' })
     assert.ok(!(await renderPrompt(store)).includes('↑1.2k'))
